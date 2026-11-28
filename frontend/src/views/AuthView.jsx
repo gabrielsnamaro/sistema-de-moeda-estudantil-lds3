@@ -259,7 +259,7 @@ export default function AuthView({ onLogin, onModoChange }) {
             <div className="demo-box">
               <div className="demo-box-title">
                 <GraduationCap size={14} />
-                Acesso rápido (professores pré-cadastrados)
+                Acesso rápido (contas pré-cadastradas)
               </div>
               <div className="demo-chips">
                 <button
@@ -275,6 +275,20 @@ export default function AuthView({ onLogin, onModoChange }) {
                   onClick={() => preencherDemo('carlos.almeida', 'prof123')}
                 >
                   Prof. Carlos (carlos.almeida)
+                </button>
+                <button
+                  type="button"
+                  className="pill-btn"
+                  onClick={() => preencherDemo('ana.ferreira', 'aluno123')}
+                >
+                  Aluna Ana (ana.ferreira)
+                </button>
+                <button
+                  type="button"
+                  className="pill-btn"
+                  onClick={() => preencherDemo('cafeteria.campus', 'empresa123')}
+                >
+                  Cafeteria Campus (cafeteria.campus)
                 </button>
               </div>
             </div>

@@ -78,21 +78,6 @@ export function listarInstituicoes() {
   return request('/instituicoes');
 }
 
-export function listarAlunos() {
-  return request('/alunos');
-}
-
-export async function listarAlunosDaInstituicao() {
-  try {
-    return await request('/moedas/alunos');
-  } catch (err) {
-    if (err?.status === 404 || err?.status === 405) {
-      return request('/alunos');
-    }
-    throw err;
-  }
-}
-
 export function buscarAlunoPorId(id) {
   return request(`/alunos/${id}`);
 }
@@ -143,6 +128,10 @@ export function excluirEmpresa(id) {
   return request(`/empresas/${id}`, {
     method: 'DELETE',
   });
+}
+
+export function listarAlunosDaInstituicao() {
+  return request('/moedas/alunos');
 }
 
 export function consultarExtrato() {
