@@ -554,7 +554,10 @@ docker compose up -d
 
 - **Front-end:** `http://localhost:5173`
 - **API:** `http://localhost:8080/api`
-- **Professores pré-cadastrados:** `milena.adao` e `carlos.almeida`, ambos com a senha `prof123` e 1.000 moedas.
+- **Contas pré-cadastradas pelo `DataSeeder`** (guia completo em [acesso-aplicacao.pdf](acesso-aplicacao.pdf)):
+  - **Professores (1.000 moedas iniciais, PUC Minas):** `milena.adao` e `carlos.almeida` — senha `prof123`.
+  - **Aluna (PUC Minas):** `ana.ferreira` — senha `aluno123`.
+  - **Empresa Parceira:** `cafeteria.campus` — senha `empresa123`.
 
 **Roteiro de demonstração:**
 1. Na tela de login, cadastrar um aluno e uma empresa parceira.
@@ -720,7 +723,7 @@ A interface em **React 18 + Vite** foi redesenhada para oferecer experiência mo
 - **Design system com tema claro e escuro** persistido em `localStorage`, tipografia dedicada (`Space Grotesk`, `Plus Jakarta Sans` e `JetBrains Mono`) e barra superior fixa com efeito translúcido.
 - **Animações fluidas com `framer-motion`** (`MotionConfig reducedMotion="user"`), transições suaves entre abas e modos de autenticação, contadores animados (`AnimatedNumber`), modais de confirmação e celebração de cupom (`ConfirmModal`, `CupomModal`), `Skeletons` de carregamento e notificações `Toast`.
 - **Experiência aprimorada por perfil:**
-  - **Login (`AuthView`):** layout dividido com apresentação da plataforma e atalhos de preenchimento rápido para os professores pré-cadastrados (`milena.adao` e `carlos.almeida`).
+  - **Login (`AuthView`):** layout dividido com apresentação da plataforma e atalhos de preenchimento rápido para as 4 contas pré-cadastradas pelo `DataSeeder` (`milena.adao`, `carlos.almeida`, `ana.ferreira` e `cafeteria.campus`, conforme [acesso-aplicacao.pdf](acesso-aplicacao.pdf)).
   - **Aluno (`AlunoView`):** faixa de indicadores (saldo, vantagens disponíveis e cupons resgatados), busca em tempo real, filtro *"Posso resgatar"*, cupons estilizados em formato de ticket com cópia do código em 1 clique e extrato com filtros.
   - **Professor (`ProfessorView`):** botões rápidos de quantidade (`+10`, `+25`, `+50`, `+100`, `+250`), prévia do saldo restante após o envio e extrato detalhado.
   - **Empresa Parceira (`EmpresaParceiraView`):** pré-visualização ao vivo (WYSIWYG) do card de vantagem durante o cadastro/edição, gestão de vantagens com modal de confirmação e edição de perfil.
@@ -736,13 +739,14 @@ O mascote **Capelo** — modelado como um capelo de formatura dourado com pingen
 
 ---
 
-## 9. Release 2 — Sprint 03 (Lab04S03): Análise Técnica e Refatorações GRASP
+## 9. Release 2 — Sprint 03 (Lab04S03): Análise Crítica, Refatorações GRASP e Apresentação Final
 
-- **Relatório completo (PDF):** [Relatorio_Lab04S03_Analise_TOKEN.pdf](avaliacao-lab04s03/Relatorio_Lab04S03_Analise_TOKEN.pdf)
-- **Relatório em Markdown:** [Relatorio_Lab04S03_Analise_TOKEN.md](avaliacao-lab04s03/Relatorio_Lab04S03_Analise_TOKEN.md)
-- **Código refatorado pronto para Pull Request (13 arquivos Java):** [`avaliacao-lab04s03/refatoracoes-pr/`](avaliacao-lab04s03/refatoracoes-pr/)
+- **Relatório completo (PDF):** [Relatorio_Lab04S03_Analise_Conquista.pdf](avaliacao-lab04s03/Relatorio_Lab04S03_Analise_Conquista.pdf)
+- **Relatório em Markdown:** [Relatorio_Lab04S03_Analise_Conquista.md](avaliacao-lab04s03/Relatorio_Lab04S03_Analise_Conquista.md)
+- **Pull Request das refatorações GRASP:** [gusLeonardi/moeda-estudantil#1](https://github.com/gusLeonardi/moeda-estudantil/pull/1) (fork `gabrielsnamaro/moeda-estudantil`, branch `refactor/grasp-lab04s03`, 3 commits atômicos: `a16cf8f`, `6baa532`, `11941db`)
+- **Apresentação Final da Release 2:** [apresentacao-release2.odp](apresentacao-release2.odp) ([PDF](apresentacao-release2.pdf))
 
-A entrega documenta a análise técnica construtiva do projeto **TOKEN** (arquitetura/tecnologias, organização do repositório, configuração via `README.md`, diagramas UML/ER e alinhamento modelo–código) e propõe três refatorações fundamentadas nos padrões **GRASP**, validadas com `mvn test` (13/13 testes aprovados):
-1. **Polymorphism / Protected Variations / Low Coupling:** extração de `GeradorExtratoStrategy` (`ExtratoProfessorStrategy` e `ExtratoAlunoStrategy`) a partir de `TransacaoMoedaService`.
-2. **Pure Fabrication / High Cohesion / Low Coupling:** extração de `GeradorCodigoCupom` e consulta direta `findByCodigoCupomAndVantagemEmpresaId` em `ResgateVantagemRepository` / `VantagemResgateService`.
-3. **Information Expert / Pure Fabrication / Low Coupling:** centralização das validações em `ValidadorCredenciaisUsuario` e delegação de atualização de estado para `Usuario`, `Aluno` e `Empresa` (`AlunoService` e `EmpresaService`).
+A entrega documenta a análise crítica do projeto **Conquista — Sistema de Moeda Estudantil** (`https://github.com/gusLeonardi/moeda-estudantil`, commit base `01cef4d`), cobrindo os 5 tópicos da seção 4.6 (arquitetura/tecnologias, organização do repositório GitHub, configuração do ambiente via `README.md`, erros nos diagramas UML/ER e alinhamento projeto × código), e aplica três refatorações fundamentadas nos padrões **GRASP** no PR `#1`, validadas com `pytest` em contêiner Python 3.13 (`43 passed`, 43/43 rotas preservadas, 18 arquivos `.py` em `backend/app/`):
+1. **Controller / High Cohesion / Low Coupling / Indirection (`a16cf8f`):** decomposição do router monolítico `backend/app/routers/api.py` (538 linhas, 43 rotas) em 5 routers coesos por domínio (`auth.py`, `cadastros.py`, `professores.py`, `moedas.py`, `vantagens.py`) + `deps.py` (`require_cron_token`), mantendo `api.py` como agregador (14 linhas), movendo `authenticate_admin` para `services/auth.py` e removendo `db.get(Usuario, ...)` das rotas admin.
+2. **Information Expert / Pure Fabrication / Low Coupling (`6baa532`):** adição de métodos de atualização nas entidades (`Endereco`, `Usuario`, `Aluno`, `EmpresaParceira`, `Professor`), conclusão da camada `UsuarioRepository` (removendo SQL/ORM direto de `services/crud.py` e filtro em memória do router) e extração de `AtivacaoContaRepository` (`repositories/ativacao.py`) para retirar SQL bruto de `services/auth.py`.
+3. **Pure Fabrication / Protected Variations / High Cohesion (`11941db`):** introdução do protocolo `NotificadorTransacoes` e adaptador `NotificadorEmailSMTP` (`services/notificacoes.py`) unificando o envio assíncrono em background nos dois fluxos, extração de `SmtpConfig` (`services/email_service.py`), `GeradorCodigoCupom` e `_resolver_resgate_existente` (`services/vantagens.py`) e `MontadorExtratoAluno` (`services/extrato.py`).
