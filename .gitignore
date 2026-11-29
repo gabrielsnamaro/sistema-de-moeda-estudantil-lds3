@@ -1,6 +1,7 @@
 # Contexto local e enunciados
 /context/
 context/
+.context/
 
 # Java / Maven / Spring Boot
 target/
