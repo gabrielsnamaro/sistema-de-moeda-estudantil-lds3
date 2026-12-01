@@ -1,5 +1,6 @@
 package br.edu.pucminas.moedaestudantil.model;
 
+import br.edu.pucminas.moedaestudantil.exception.CampoInvalidoException;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -17,6 +18,12 @@ public class ConfiguracaoSistema {
     public static final int PADRAO_VALIDADE_CUPOM_DIAS = 30;
     public static final int PADRAO_CUSTO_MAXIMO_VANTAGEM = 5000;
     public static final int PADRAO_VALOR_MAXIMO_ENVIO = 1000;
+
+    // Limites máximos aceitos (os mesmos são aplicados no DTO e no front-end).
+    public static final int MAX_MOEDAS_SEMESTRAIS = 100_000;
+    public static final int MAX_VALIDADE_CUPOM_DIAS = 365;
+    public static final int MAX_CUSTO_VANTAGEM = 1_000_000;
+    public static final int MAX_VALOR_ENVIO = 100_000;
 
     @Id
     private Long id = ID_UNICO;
@@ -51,18 +58,22 @@ public class ConfiguracaoSistema {
     }
 
     public void validar() {
-        exigirPositivo(moedasSemestraisProfessor, "A quantidade de moedas semestrais");
-        exigirPositivo(validadeCupomDias, "A validade do cupom (dias)");
-        exigirPositivo(custoMaximoVantagem, "O custo máximo de uma vantagem");
-        exigirPositivo(valorMaximoEnvioPorTransacao, "O valor máximo por envio");
-        if (validadeCupomDias > 365) {
-            throw new IllegalArgumentException("A validade do cupom deve ser de no máximo 365 dias.");
-        }
+        exigirFaixa("moedasSemestraisProfessor", moedasSemestraisProfessor,
+                "A quantidade de moedas semestrais", MAX_MOEDAS_SEMESTRAIS);
+        exigirFaixa("validadeCupomDias", validadeCupomDias,
+                "A validade do cupom (dias)", MAX_VALIDADE_CUPOM_DIAS);
+        exigirFaixa("custoMaximoVantagem", custoMaximoVantagem,
+                "O custo máximo de uma vantagem", MAX_CUSTO_VANTAGEM);
+        exigirFaixa("valorMaximoEnvioPorTransacao", valorMaximoEnvioPorTransacao,
+                "O valor máximo por envio", MAX_VALOR_ENVIO);
     }
 
-    private static void exigirPositivo(Integer valor, String campo) {
+    private static void exigirFaixa(String campo, Integer valor, String rotulo, int maximo) {
         if (valor == null || valor <= 0) {
-            throw new IllegalArgumentException(campo + " deve ser um inteiro maior que zero.");
+            throw new CampoInvalidoException(campo, rotulo + " deve ser um inteiro maior que zero.");
+        }
+        if (valor > maximo) {
+            throw new CampoInvalidoException(campo, rotulo + " deve ser no máximo " + maximo + ".");
         }
     }
 

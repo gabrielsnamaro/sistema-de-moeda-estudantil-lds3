@@ -590,6 +590,20 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
+.form-group input.input-invalido {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.form-erro-campo {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .badge-warning {
   background: var(--warning-soft);
   color: var(--warning);

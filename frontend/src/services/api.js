@@ -55,8 +55,15 @@ async function request(path, options = {}) {
       limparSessao();
       window.dispatchEvent(new Event('sessao-expirada'));
     }
-    const err = new Error(data?.erro || 'Erro ao comunicar com o servidor.');
+    const err = new Error(
+      data?.erro ||
+        (response.status === 400
+          ? 'Dados inválidos. Verifique os valores informados.'
+          : 'Erro ao comunicar com o servidor.')
+    );
     err.status = response.status;
+    // Erros por campo devolvidos pelo backend: { nomeDoCampo: mensagem }
+    err.campos = data?.campos || null;
     throw err;
   }
 
