@@ -17,6 +17,7 @@ import BotAvatar from './BotAvatar';
 const ROTULO_TIPO = {
   CREDITO_SEMESTRAL: 'Crédito semestral',
   RESGATE_VANTAGEM: 'Resgate de vantagem',
+  ESTORNO_RESGATE: 'Estorno de resgate',
 };
 
 function rotuloTipo(tipo, perfil) {
@@ -27,7 +28,11 @@ function rotuloTipo(tipo, perfil) {
 }
 
 function ehEntrada(tipo, perfil) {
-  return tipo === 'CREDITO_SEMESTRAL' || (tipo === 'ENVIO_MOEDAS' && perfil === 'ALUNO');
+  return (
+    tipo === 'CREDITO_SEMESTRAL' ||
+    tipo === 'ESTORNO_RESGATE' ||
+    (tipo === 'ENVIO_MOEDAS' && perfil === 'ALUNO')
+  );
 }
 
 function detalhe(transacao, perfil) {
@@ -38,6 +43,9 @@ function detalhe(transacao, perfil) {
   }
   if (transacao.tipo === 'RESGATE_VANTAGEM') {
     return transacao.vantagemTitulo;
+  }
+  if (transacao.tipo === 'ESTORNO_RESGATE') {
+    return `${transacao.vantagemTitulo} (cancelamento)`;
   }
   return transacao.motivo;
 }

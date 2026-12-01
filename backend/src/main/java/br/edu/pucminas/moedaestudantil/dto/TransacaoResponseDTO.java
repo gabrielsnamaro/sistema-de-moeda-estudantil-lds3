@@ -20,7 +20,8 @@ public record TransacaoResponseDTO(
         String alunoNome,
         String alunoEmail,
         Long vantagemId,
-        String vantagemTitulo
+        String vantagemTitulo,
+        Long transacaoOrigemId
 ) {
     public static TransacaoResponseDTO fromEntity(Transacao entity) {
         Professor professor = entity.getProfessor();
@@ -38,7 +39,8 @@ public record TransacaoResponseDTO(
                 aluno != null ? aluno.getNome() : null,
                 aluno != null ? aluno.getEmail() : null,
                 vantagem != null ? vantagem.getId() : null,
-                vantagem != null ? vantagem.getTitulo() : null
+                vantagem != null ? vantagem.getTitulo() : null,
+                entity.getTransacaoOrigem() != null ? entity.getTransacaoOrigem().getId() : null
         );
     }
 }

@@ -5,6 +5,7 @@ import AuthView from './views/AuthView';
 import AlunoView from './views/AlunoView';
 import ProfessorView from './views/ProfessorView';
 import EmpresaParceiraView from './views/EmpresaParceiraView';
+import AdminView from './views/AdminView';
 import MascotDock from './components/MascotDock';
 import { MascotProvider } from './contexts/MascotContext';
 import { ToastProvider } from './contexts/ToastContext';
@@ -14,6 +15,7 @@ const ROTULO_PERFIL = {
   ALUNO: 'Aluno',
   PROFESSOR: 'Professor',
   EMPRESA_PARCEIRA: 'Parceiro',
+  ADMINISTRADOR: 'Admin',
 };
 
 function iniciais(nome = '') {
@@ -121,6 +123,7 @@ function AppContent() {
         {sessao?.tipoPerfil === 'EMPRESA_PARCEIRA' && (
           <EmpresaParceiraView sessao={sessao} onSair={sair} />
         )}
+        {sessao?.tipoPerfil === 'ADMINISTRADOR' && <AdminView />}
       </main>
 
       {mostrarMascotDock && <MascotDock />}

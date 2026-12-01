@@ -14,6 +14,7 @@ import {
   Ticket,
   Trash2,
   User,
+  XCircle,
 } from 'lucide-react';
 import {
   listarInstituicoes,
@@ -25,7 +26,9 @@ import {
   listarVantagens,
   resgatarVantagem,
   listarMeusCupons,
+  cancelarCupom,
 } from '../services/api';
+import StatusCupom, { podeSerUsado } from '../components/StatusCupom';
 import { enviarCupomAluno, enviarConferenciaParceiro } from '../services/emailjs';
 import Extrato from '../components/Extrato';
 import AnimatedNumber from '../components/AnimatedNumber';
@@ -621,12 +624,33 @@ function VantagensAluno({ onResgateConcluido }) {
   );
 }
 
-function MeusCupons() {
+function MeusCupons({ onCupomCancelado }) {
   const [cupons, setCupons] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
   const [copiadoId, setCopiadoId] = useState(null);
+  const [cancelandoAlvo, setCancelandoAlvo] = useState(null);
+  const [cancelando, setCancelando] = useState(false);
   const { notify } = useToast();
+
+  async function confirmarCancelamento() {
+    if (!cancelandoAlvo) return;
+    setCancelando(true);
+    try {
+      const atualizado = await cancelarCupom(cancelandoAlvo.id);
+      setCupons((lista) => lista.map((c) => (c.id === atualizado.id ? atualizado : c)));
+      notify(
+        `Resgate cancelado: ${atualizado.custoMoedas} moedas devolvidas ao seu saldo.`,
+        'success'
+      );
+      onCupomCancelado?.();
+      setCancelandoAlvo(null);
+    } catch (err) {
+      notify(err.message || 'Não foi possível cancelar o cupom.', 'error');
+    } finally {
+      setCancelando(false);
+    }
+  }
 
   useEffect(() => {
     let ativo = true;
@@ -690,7 +714,7 @@ function MeusCupons() {
           {cupons.map((cupom, idx) => (
             <motion.article
               key={cupom.id}
-              className="cupom-ticket"
+              className={`cupom-ticket ${podeSerUsado(cupom) ? '' : 'inativo'}`}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2, delay: Math.min(idx * 0.04, 0.24) }}
@@ -708,23 +732,64 @@ function MeusCupons() {
                 </span>
               </div>
 
+              <div style={{ marginBottom: '0.5rem' }}>
+                <StatusCupom status={cupom.status} />
+              </div>
+
               <div className="cupom-ticket-code-row">
                 <span className="cupom-codigo">{cupom.codigoGerado}</span>
-                <button
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => copiar(cupom)}
-                >
-                  {copiadoId === cupom.id ? <Check size={14} /> : <Copy size={14} />}
-                  {copiadoId === cupom.id ? 'Copiado' : 'Copiar'}
-                </button>
+                {podeSerUsado(cupom) && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => copiar(cupom)}
+                  >
+                    {copiadoId === cupom.id ? <Check size={14} /> : <Copy size={14} />}
+                    {copiadoId === cupom.id ? 'Copiado' : 'Copiar'}
+                  </button>
+                )}
               </div>
 
               <div className="tx-date">Resgatado em {formatarData(cupom.dataGeracao)}</div>
+              {cupom.status === 'AGUARDANDO_UTILIZACAO' && cupom.dataExpiracao && (
+                <div className="tx-date">Válido até {formatarData(cupom.dataExpiracao)}</div>
+              )}
+              {cupom.status === 'CONFIRMADO' && cupom.dataUtilizacao && (
+                <div className="tx-date">Utilizado em {formatarData(cupom.dataUtilizacao)}</div>
+              )}
+
+              {podeSerUsado(cupom) && (
+                <div className="form-actions" style={{ marginTop: '0.6rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    onClick={() => setCancelandoAlvo(cupom)}
+                  >
+                    <XCircle size={14} />
+                    Cancelar resgate
+                  </button>
+                </div>
+              )}
             </motion.article>
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        open={Boolean(cancelandoAlvo)}
+        title="Cancelar este resgate?"
+        description={
+          cancelandoAlvo
+            ? `O cupom ${cancelandoAlvo.codigoGerado} será invalidado e ${cancelandoAlvo.custoMoedas} moedas voltarão para o seu saldo.`
+            : ''
+        }
+        confirmLabel="Cancelar resgate"
+        cancelLabel="Manter cupom"
+        variant="danger"
+        loading={cancelando}
+        onConfirm={confirmarCancelamento}
+        onClose={() => setCancelandoAlvo(null)}
+      />
     </section>
   );
 }
@@ -878,7 +943,7 @@ export default function AlunoView({ sessao, onSair }) {
           {aba === 'vantagens' && (
             <VantagensAluno onResgateConcluido={() => setExtratoKey((k) => k + 1)} />
           )}
-          {aba === 'cupons' && <MeusCupons />}
+          {aba === 'cupons' && <MeusCupons onCupomCancelado={() => setExtratoKey((k) => k + 1)} />}
           {aba === 'extrato' && <Extrato perfil="ALUNO" recarregar={extratoKey} />}
           {aba === 'perfil' && <PerfilAluno sessao={sessao} onSair={onSair} />}
         </motion.div>

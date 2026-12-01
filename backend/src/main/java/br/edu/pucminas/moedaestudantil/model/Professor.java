@@ -22,7 +22,8 @@ public class Professor extends Usuario {
     private String departamento;
 
     @Column(name = "saldo_moedas", nullable = false)
-    private Integer saldoMoedas = 1000;
+    // O saldo inicial vem da cota semestral definida em GerenciadorConfiguracoes.
+    private Integer saldoMoedas = 0;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "instituicao_id", nullable = false)
@@ -30,7 +31,7 @@ public class Professor extends Usuario {
 
     public Professor() {
         setTipoPerfil(TipoPerfil.PROFESSOR);
-        this.saldoMoedas = 1000;
+        this.saldoMoedas = 0;
     }
 
     public Professor(
@@ -44,12 +45,15 @@ public class Professor extends Usuario {
         super(nome, email, login, senha, TipoPerfil.PROFESSOR);
         this.cpf = cpf;
         this.departamento = departamento;
-        this.saldoMoedas = 1000;
+        this.saldoMoedas = 0;
         this.instituicaoEnsino = instituicaoEnsino;
     }
 
-    public void receberCreditoSemestral() {
-        this.saldoMoedas = (this.saldoMoedas == null ? 0 : this.saldoMoedas) + 1000;
+    public void receberCreditoSemestral(int valor) {
+        if (valor <= 0) {
+            throw new IllegalArgumentException("O crédito semestral deve ser maior que zero.");
+        }
+        this.saldoMoedas = (this.saldoMoedas == null ? 0 : this.saldoMoedas) + valor;
     }
 
     public boolean possuiSaldoSuficiente(Integer valor) {

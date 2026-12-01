@@ -590,6 +590,26 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
+.badge-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+  border: 1px solid var(--warning-border);
+}
+
+.badge-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.cupom-ticket.inativo {
+  opacity: 0.72;
+}
+
+.cupom-ticket.inativo .cupom-codigo {
+  text-decoration: line-through;
+}
+
 /* Forms */
 .form-grid {
   display: grid;
