@@ -65,9 +65,8 @@ public class VantagemResgateService {
     @Transactional(readOnly = true)
     public List<VantagemResponseDTO> listarDaEmpresa(UsuarioAutenticado usuario) {
         usuario.exigirPerfil(TipoPerfil.EMPRESA_PARCEIRA);
-        return vantagemRepository.findByEmpresaParceiraId(usuario.id())
+        return vantagemRepository.findByEmpresaParceiraIdAndAtivaTrue(usuario.id())
                 .stream()
-                .filter(vantagem -> Boolean.TRUE.equals(vantagem.getAtiva()))
                 .map(VantagemResponseDTO::fromEntity)
                 .toList();
     }
