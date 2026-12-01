@@ -4,6 +4,7 @@ import br.edu.pucminas.moedaestudantil.model.Aluno;
 import br.edu.pucminas.moedaestudantil.model.CupomResgate;
 import br.edu.pucminas.moedaestudantil.model.EmpresaParceira;
 import br.edu.pucminas.moedaestudantil.model.Vantagem;
+import br.edu.pucminas.moedaestudantil.model.enums.StatusResgate;
 
 import java.time.LocalDateTime;
 
@@ -12,6 +13,10 @@ public record CupomResponseDTO(
         String codigoGerado,
         LocalDateTime dataGeracao,
         Boolean utilizado,
+        StatusResgate status,
+        String statusDescricao,
+        LocalDateTime dataExpiracao,
+        LocalDateTime dataUtilizacao,
         Long vantagemId,
         String vantagemTitulo,
         Integer custoMoedas,
@@ -27,14 +32,21 @@ public record CupomResponseDTO(
         Vantagem vantagem = cupom.getVantagem();
         Aluno aluno = cupom.getAluno();
         EmpresaParceira empresa = vantagem.getEmpresaParceira();
+        Integer custo = cupom.getTransacao() != null && cupom.getTransacao().getValorMoedas() != null
+                ? cupom.getTransacao().getValorMoedas()
+                : vantagem.getCustoMoedas();
         return new CupomResponseDTO(
                 cupom.getId(),
                 cupom.getCodigoGerado(),
                 cupom.getDataGeracao(),
                 cupom.getUtilizado(),
+                cupom.getStatus(),
+                cupom.getStatus() != null ? cupom.estadoAtual().descricao() : null,
+                cupom.getDataExpiracao(),
+                cupom.getDataUtilizacao(),
                 vantagem.getId(),
                 vantagem.getTitulo(),
-                vantagem.getCustoMoedas(),
+                custo,
                 aluno.getId(),
                 aluno.getNome(),
                 aluno.getEmail(),

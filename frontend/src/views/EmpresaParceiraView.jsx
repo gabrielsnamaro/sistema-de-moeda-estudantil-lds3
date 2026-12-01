@@ -9,6 +9,8 @@ import {
   Gift,
   ImageOff,
   Plus,
+  ScanLine,
+  Ticket,
   Trash2,
   User,
 } from 'lucide-react';
@@ -21,7 +23,10 @@ import {
   criarVantagem,
   atualizarVantagem,
   excluirVantagem,
+  listarCuponsDaEmpresa,
+  confirmarCupom,
 } from '../services/api';
+import StatusCupom from '../components/StatusCupom';
 import BotAvatar from '../components/BotAvatar';
 import { ConfirmModal } from '../components/ConfirmModal';
 import { ListSkeleton } from '../components/Skeletons';
@@ -696,8 +701,162 @@ function MeuPerfil({ sessao, onSair }) {
   );
 }
 
+function formatarDataHora(valor) {
+  if (!valor) return '—';
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime()) ? '—' : data.toLocaleString('pt-BR');
+}
+
+// Release 3: a empresa confirma o uso do cupom (transição AGUARDANDO_UTILIZACAO -> CONFIRMADO).
+function CuponsEmpresa() {
+  const [cupons, setCupons] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState('');
+  const [codigo, setCodigo] = useState('');
+  const [confirmando, setConfirmando] = useState(false);
+  const { notify } = useToast();
+
+  async function carregar() {
+    setCarregando(true);
+    setErro('');
+    try {
+      const lista = await listarCuponsDaEmpresa();
+      setCupons(Array.isArray(lista) ? lista : []);
+    } catch (err) {
+      setErro(err.message || 'Não foi possível carregar os cupons.');
+    } finally {
+      setCarregando(false);
+    }
+  }
+
+  useEffect(() => {
+    carregar();
+  }, []);
+
+  async function handleConfirmar(event) {
+    event.preventDefault();
+    if (!codigo.trim()) return;
+    setConfirmando(true);
+    setErro('');
+    try {
+      const cupom = await confirmarCupom(codigo);
+      notify(`Cupom ${cupom.codigoGerado} confirmado para ${cupom.alunoNome}.`, 'success');
+      setCodigo('');
+      setCupons((lista) => lista.map((c) => (c.id === cupom.id ? cupom : c)));
+    } catch (err) {
+      setErro(err.message || 'Não foi possível confirmar o cupom.');
+    } finally {
+      setConfirmando(false);
+    }
+  }
+
+  return (
+    <div className="dashboard-split">
+      <section className="card">
+        <div className="card-header">
+          <div className="card-title-group">
+            <h2 className="card-title">
+              <ScanLine size={20} style={{ color: 'var(--accent)' }} />
+              Confirmar uso de cupom
+            </h2>
+            <p className="card-subtitle">
+              Digite o código apresentado pelo aluno para registrar a utilização
+            </p>
+          </div>
+        </div>
+
+        {erro && (
+          <div className="alert alert-error" role="alert">
+            <AlertCircle size={18} />
+            <span>{erro}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleConfirmar}>
+          <div className="form-group">
+            <label htmlFor="codigoCupom">Código do cupom</label>
+            <input
+              id="codigoCupom"
+              type="text"
+              placeholder="Ex.: MOEDA-1A2B3C4D"
+              value={codigo}
+              onChange={(e) => setCodigo(e.target.value.toUpperCase())}
+              autoComplete="off"
+            />
+          </div>
+          <div className="form-actions">
+            <button type="submit" className="btn btn-primary" disabled={confirmando || !codigo.trim()}>
+              <CheckCircle2 size={16} />
+              {confirmando ? 'Confirmando...' : 'Confirmar utilização'}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section className="card">
+        <div className="card-header">
+          <div className="card-title-group">
+            <h2 className="card-title">
+              <Ticket size={20} style={{ color: 'var(--coin)' }} />
+              Cupons emitidos ({cupons.length})
+            </h2>
+            <p className="card-subtitle">Resgates das suas vantagens e o estado de cada um</p>
+          </div>
+        </div>
+
+        {carregando ? (
+          <ListSkeleton rows={4} />
+        ) : cupons.length === 0 ? (
+          <div className="empty-panel">
+            <BotAvatar size={76} state="waiting" mood="neutral" material="fluffy" followPointer />
+            <h3>Nenhum cupom emitido ainda</h3>
+            <p>Quando um aluno resgatar uma das suas vantagens, o cupom aparecerá aqui.</p>
+          </div>
+        ) : (
+          <div className="table-wrapper">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Vantagem / Aluno</th>
+                  <th>Estado</th>
+                  <th>Validade</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cupons.map((cupom) => (
+                  <tr key={cupom.id}>
+                    <td>
+                      <code>{cupom.codigoGerado}</code>
+                    </td>
+                    <td>
+                      <strong>{cupom.vantagemTitulo}</strong>
+                      <div className="form-hint" style={{ marginTop: 2 }}>
+                        {cupom.alunoNome}
+                      </div>
+                    </td>
+                    <td>
+                      <StatusCupom status={cupom.status} />
+                    </td>
+                    <td className="form-hint">
+                      {cupom.status === 'CONFIRMADO'
+                        ? `Usado em ${formatarDataHora(cupom.dataUtilizacao)}`
+                        : formatarDataHora(cupom.dataExpiracao)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+
 const ABAS = [
   { id: 'vantagens', rotulo: 'Minhas vantagens', icon: Gift },
+  { id: 'cupons', rotulo: 'Cupons', icon: Ticket },
   { id: 'perfil', rotulo: 'Meu perfil', icon: User },
 ];
 
@@ -744,11 +903,9 @@ export default function EmpresaParceiraView({ sessao, onSair }) {
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.18 }}
         >
-          {aba === 'vantagens' ? (
-            <MinhasVantagens nomeEmpresa={sessao?.nome} />
-          ) : (
-            <MeuPerfil sessao={sessao} onSair={onSair} />
-          )}
+          {aba === 'vantagens' && <MinhasVantagens nomeEmpresa={sessao?.nome} />}
+          {aba === 'cupons' && <CuponsEmpresa />}
+          {aba === 'perfil' && <MeuPerfil sessao={sessao} onSair={onSair} />}
         </motion.div>
       </AnimatePresence>
     </div>

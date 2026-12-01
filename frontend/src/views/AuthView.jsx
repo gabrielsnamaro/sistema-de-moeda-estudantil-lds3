@@ -290,6 +290,13 @@ export default function AuthView({ onLogin, onModoChange }) {
                 >
                   Cafeteria Campus (cafeteria.campus)
                 </button>
+                <button
+                  type="button"
+                  className="pill-btn"
+                  onClick={() => preencherDemo('admin', 'admin123')}
+                >
+                  Administrador (admin)
+                </button>
               </div>
             </div>
 

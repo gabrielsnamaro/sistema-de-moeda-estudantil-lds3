@@ -2,6 +2,7 @@ package br.edu.pucminas.moedaestudantil.controller;
 
 import br.edu.pucminas.moedaestudantil.exception.AcessoNegadoException;
 import br.edu.pucminas.moedaestudantil.exception.NaoAutenticadoException;
+import br.edu.pucminas.moedaestudantil.exception.TransicaoInvalidaException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -63,6 +64,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AcessoNegadoException.class)
     public ResponseEntity<Map<String, String>> handleAcessoNegado(AcessoNegadoException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of(
+                "erro", ex.getMessage(),
+                "timestamp", LocalDateTime.now().toString()
+        ));
+    }
+
+    @ExceptionHandler(TransicaoInvalidaException.class)
+    public ResponseEntity<Map<String, String>> handleTransicaoInvalida(TransicaoInvalidaException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(
                 "erro", ex.getMessage(),
                 "timestamp", LocalDateTime.now().toString()
         ));

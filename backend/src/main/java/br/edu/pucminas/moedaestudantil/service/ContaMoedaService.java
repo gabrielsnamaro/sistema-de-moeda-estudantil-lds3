@@ -1,5 +1,6 @@
 package br.edu.pucminas.moedaestudantil.service;
 
+import br.edu.pucminas.moedaestudantil.config.GerenciadorConfiguracoes;
 import br.edu.pucminas.moedaestudantil.dto.AlunoResponseDTO;
 import br.edu.pucminas.moedaestudantil.dto.EnvioMoedasRequestDTO;
 import br.edu.pucminas.moedaestudantil.dto.ExtratoResponseDTO;
@@ -28,24 +29,30 @@ public class ContaMoedaService {
 
     private static final Logger logger = LoggerFactory.getLogger(ContaMoedaService.class);
 
-    private static final int VALOR_CREDITO_SEMESTRAL = 1000;
-
     private final ProfessorRepository professorRepository;
     private final AlunoRepository alunoRepository;
     private final TransacaoRepository transacaoRepository;
+    private final GerenciadorConfiguracoes configuracoes;
 
     public ContaMoedaService(
             ProfessorRepository professorRepository,
             AlunoRepository alunoRepository,
-            TransacaoRepository transacaoRepository) {
+            TransacaoRepository transacaoRepository,
+            GerenciadorConfiguracoes configuracoes) {
         this.professorRepository = professorRepository;
         this.alunoRepository = alunoRepository;
         this.transacaoRepository = transacaoRepository;
+        this.configuracoes = configuracoes;
     }
 
     @Transactional
     public TransacaoResponseDTO enviarMoedas(UsuarioAutenticado usuario, EnvioMoedasRequestDTO dto) {
         usuario.exigirPerfil(TipoPerfil.PROFESSOR);
+
+        int limite = configuracoes.getValorMaximoEnvioPorTransacao();
+        if (dto.valor() != null && dto.valor() > limite) {
+            throw new IllegalArgumentException("O valor máximo por envio é de " + limite + " moedas.");
+        }
 
         Professor professor = professorRepository.findById(usuario.id())
                 .orElseThrow(() -> new EntityNotFoundException("Professor não encontrado com ID: " + usuario.id()));
@@ -92,13 +99,14 @@ public class ContaMoedaService {
     @Scheduled(cron = "0 0 0 1 1,7 *")
     @Transactional
     public void creditarSemestre() {
+        int valor = configuracoes.getMoedasSemestraisProfessor();
         List<Professor> professores = professorRepository.findAll();
         for (Professor professor : professores) {
-            professor.receberCreditoSemestral();
+            professor.receberCreditoSemestral(valor);
             professorRepository.save(professor);
             transacaoRepository.save(new Transacao(
-                    VALOR_CREDITO_SEMESTRAL,
-                    "Crédito semestral de 1.000 moedas",
+                    valor,
+                    "Crédito semestral de " + valor + " moedas",
                     TipoTransacao.CREDITO_SEMESTRAL,
                     professor,
                     null,

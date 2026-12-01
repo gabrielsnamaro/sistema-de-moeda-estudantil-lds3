@@ -49,6 +49,26 @@ public class EmpresaVantagemController {
         return ResponseEntity.ok(vantagemResgateService.listarCuponsDoAluno(usuario));
     }
 
+    @GetMapping("/cupons/empresa")
+    public ResponseEntity<List<CupomResponseDTO>> listarCuponsDaEmpresa(
+            @RequestAttribute(AuthInterceptor.ATRIBUTO_USUARIO) UsuarioAutenticado usuario) {
+        return ResponseEntity.ok(vantagemResgateService.listarCuponsDaEmpresa(usuario));
+    }
+
+    @PostMapping("/cupons/{id}/cancelamento")
+    public ResponseEntity<CupomResponseDTO> cancelarCupom(
+            @RequestAttribute(AuthInterceptor.ATRIBUTO_USUARIO) UsuarioAutenticado usuario,
+            @PathVariable Long id) {
+        return ResponseEntity.ok(vantagemResgateService.cancelar(usuario, id));
+    }
+
+    @PostMapping("/cupons/{codigo}/confirmacao")
+    public ResponseEntity<CupomResponseDTO> confirmarCupom(
+            @RequestAttribute(AuthInterceptor.ATRIBUTO_USUARIO) UsuarioAutenticado usuario,
+            @PathVariable String codigo) {
+        return ResponseEntity.ok(vantagemResgateService.confirmarUso(usuario, codigo));
+    }
+
     @PostMapping
     public ResponseEntity<VantagemResponseDTO> criar(
             @RequestAttribute(AuthInterceptor.ATRIBUTO_USUARIO) UsuarioAutenticado usuario,

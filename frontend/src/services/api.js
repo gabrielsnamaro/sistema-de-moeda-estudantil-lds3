@@ -182,3 +182,30 @@ export function resgatarVantagem(id) {
 export function listarMeusCupons() {
   return request('/vantagens/cupons');
 }
+
+// Release 3 — ciclo de vida do resgate (padrão State no backend)
+export function cancelarCupom(id) {
+  return request(`/vantagens/cupons/${id}/cancelamento`, { method: 'POST' });
+}
+
+export function listarCuponsDaEmpresa() {
+  return request('/vantagens/cupons/empresa');
+}
+
+export function confirmarCupom(codigo) {
+  return request(`/vantagens/cupons/${encodeURIComponent(codigo.trim())}/confirmacao`, {
+    method: 'POST',
+  });
+}
+
+// Release 3 — configurações globais (padrão Singleton no backend)
+export function consultarConfiguracoes() {
+  return request('/configuracoes');
+}
+
+export function atualizarConfiguracoes(dados) {
+  return request('/configuracoes', {
+    method: 'PUT',
+    body: JSON.stringify(dados),
+  });
+}

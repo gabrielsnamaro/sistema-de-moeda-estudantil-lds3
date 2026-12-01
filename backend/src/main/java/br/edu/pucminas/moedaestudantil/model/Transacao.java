@@ -48,6 +48,11 @@ public class Transacao {
     @JoinColumn(name = "vantagem_id")
     private Vantagem vantagem;
 
+    // Preenchida apenas em transações compensatórias (estornos), apontando para a original.
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "transacao_origem_id")
+    private Transacao transacaoOrigem;
+
     public Transacao() {
     }
 
@@ -134,5 +139,13 @@ public class Transacao {
 
     public void setVantagem(Vantagem vantagem) {
         this.vantagem = vantagem;
+    }
+
+    public Transacao getTransacaoOrigem() {
+        return transacaoOrigem;
+    }
+
+    public void setTransacaoOrigem(Transacao transacaoOrigem) {
+        this.transacaoOrigem = transacaoOrigem;
     }
 }

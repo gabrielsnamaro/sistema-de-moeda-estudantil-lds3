@@ -64,7 +64,8 @@ export const DICAS_POR_CONTEXTO = {
   ],
   'aluno:cupons': [
     'Clique no botão de copiar para levar o código do cupom facilmente na hora da troca.',
-    'Todos os seus resgates ficam salvos aqui com data e código de conferência.',
+    'Mudou de ideia? Cancele um cupom ainda não usado e as moedas voltam para o seu saldo.',
+    'Fique de olho na validade: cupons vencidos expiram e não podem mais ser usados.',
   ],
   'aluno:extrato': [
     'Aqui você acompanha cada moeda recebida dos professores e cada vantagem resgatada.',
@@ -75,13 +76,21 @@ export const DICAS_POR_CONTEXTO = {
     'Na edição, deixe a senha em branco se quiser continuar com a atual.',
   ],
   professor: [
-    'A cada semestre você recebe 1.000 moedas cumulativas para premiar o mérito dos alunos!',
+    'A cada semestre você recebe uma cota cumulativa de moedas para premiar o mérito dos alunos!',
     'Use os atalhos de valor (+10, +25, +50, +100) para agilizar o envio.',
     'O motivo do reconhecimento é enviado direto no e-mail do aluno premiado!',
   ],
   'empresa:vantagens': [
     'Veja a pré-visualização ao vivo do cartão antes de publicar a vantagem no catálogo!',
     'Fotos nítidas e descrições objetivas aumentam os resgates pelos estudantes.',
+  ],
+  'empresa:cupons': [
+    'Digite o código que o aluno apresentar para confirmar a utilização do cupom.',
+    'Cupons cancelados ou expirados não podem ser confirmados.',
+  ],
+  administrador: [
+    'As configurações valem para todo o sistema assim que você salva.',
+    'A validade do cupom define quando os cupons não utilizados expiram.',
   ],
   'empresa:perfil': [
     'Mantenha o e-mail institucional em dia para receber os códigos de conferência de resgates.',
