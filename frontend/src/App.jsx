@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Coins, LogOut, Moon, Sun } from 'lucide-react';
-import AuthView from './views/AuthView';
-import AlunoView from './views/AlunoView';
-import ProfessorView from './views/ProfessorView';
-import EmpresaParceiraView from './views/EmpresaParceiraView';
-import AdminView from './views/AdminView';
+const AuthView = lazy(() => import('./views/AuthView'));
+const AlunoView = lazy(() => import('./views/AlunoView'));
+const ProfessorView = lazy(() => import('./views/ProfessorView'));
+const EmpresaParceiraView = lazy(() => import('./views/EmpresaParceiraView'));
+const AdminView = lazy(() => import('./views/AdminView'));
 import MascotDock from './components/MascotDock';
 import { MascotProvider } from './contexts/MascotContext';
 import { ToastProvider } from './contexts/ToastContext';
@@ -117,13 +117,15 @@ function AppContent() {
       </header>
 
       <main className="container">
-        {!sessao && <AuthView onLogin={setSessao} onModoChange={setAuthModo} />}
-        {sessao?.tipoPerfil === 'ALUNO' && <AlunoView sessao={sessao} onSair={sair} />}
-        {sessao?.tipoPerfil === 'PROFESSOR' && <ProfessorView sessao={sessao} />}
-        {sessao?.tipoPerfil === 'EMPRESA_PARCEIRA' && (
-          <EmpresaParceiraView sessao={sessao} onSair={sair} />
-        )}
-        {sessao?.tipoPerfil === 'ADMINISTRADOR' && <AdminView />}
+        <Suspense fallback={<div className="loading-state">Carregando...</div>}>
+          {!sessao && <AuthView onLogin={setSessao} onModoChange={setAuthModo} />}
+          {sessao?.tipoPerfil === 'ALUNO' && <AlunoView sessao={sessao} onSair={sair} />}
+          {sessao?.tipoPerfil === 'PROFESSOR' && <ProfessorView sessao={sessao} />}
+          {sessao?.tipoPerfil === 'EMPRESA_PARCEIRA' && (
+            <EmpresaParceiraView sessao={sessao} onSair={sair} />
+          )}
+          {sessao?.tipoPerfil === 'ADMINISTRADOR' && <AdminView />}
+        </Suspense>
       </main>
 
       {mostrarMascotDock && <MascotDock />}
