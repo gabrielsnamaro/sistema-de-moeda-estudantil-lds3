@@ -13,7 +13,8 @@ import {
   Sparkles,
   UserPlus,
 } from 'lucide-react';
-import { login, salvarSessao } from '../services/api';
+import { login } from '../services/api/auth';
+import { salvarSessao } from '../services/api/client';
 import { AlunoForm } from './AlunoView';
 import { EmpresaParceiraForm } from './EmpresaParceiraView';
 import BotAvatar from '../components/BotAvatar';

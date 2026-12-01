@@ -412,6 +412,10 @@ Caso deseje executar módulos individualmente no sistema host durante o desenvol
    ```bash
    cd frontend && npm install && npm run dev
    ```
+4. Execute os testes do cliente HTTP do front-end:
+   ```bash
+   cd frontend && npm test
+   ```
 
 ---
 

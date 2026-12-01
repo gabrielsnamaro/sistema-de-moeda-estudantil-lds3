@@ -9,7 +9,7 @@ import java.util.List;
 @Repository
 public interface VantagemRepository extends JpaRepository<Vantagem, Long> {
 
-    List<Vantagem> findByEmpresaParceiraId(Long empresaId);
+    List<Vantagem> findByEmpresaParceiraIdAndAtivaTrue(Long empresaId);
 
     List<Vantagem> findByAtivaTrue();
 }

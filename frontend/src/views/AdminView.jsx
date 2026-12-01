@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, RotateCcw, Save, Settings } from 'lucide-react';
-import { consultarConfiguracoes, atualizarConfiguracoes } from '../services/api';
+import { atualizarConfiguracoes, consultarConfiguracoes } from '../services/api/configuration';
 import { ListSkeleton } from '../components/Skeletons';
 import { useMascot } from '../contexts/MascotContext';
 import { useToast } from '../contexts/ToastContext';

@@ -9,7 +9,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
-import { consultarExtrato } from '../services/api';
+import { consultarExtrato } from '../services/api/coins';
 import { ListSkeleton } from './Skeletons';
 import AnimatedNumber from './AnimatedNumber';
 import BotAvatar from './BotAvatar';

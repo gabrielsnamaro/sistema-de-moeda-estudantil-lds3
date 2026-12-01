@@ -9,7 +9,7 @@ import {
   Send,
   Users,
 } from 'lucide-react';
-import { listarAlunosDaInstituicao, enviarMoedas } from '../services/api';
+import { enviarMoedas, listarAlunosDaInstituicao } from '../services/api/coins';
 import { notificarRecebimentoMoedas } from '../services/emailjs';
 import Extrato from '../components/Extrato';
 import BotAvatar from '../components/BotAvatar';

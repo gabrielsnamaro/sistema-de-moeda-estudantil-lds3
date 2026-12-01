@@ -9,7 +9,8 @@ const AdminView = lazy(() => import('./views/AdminView'));
 import MascotDock from './components/MascotDock';
 import { MascotProvider } from './contexts/MascotContext';
 import { ToastProvider } from './contexts/ToastContext';
-import { obterSessao, limparSessao, logout } from './services/api';
+import { limparSessao, obterSessao } from './services/api/client';
+import { logout } from './services/api/auth';
 
 const ROTULO_PERFIL = {
   ALUNO: 'Aluno',
