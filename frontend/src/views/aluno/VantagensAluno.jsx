@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, Coins, Gift, Search, Sparkles } from 'lucide-react';
 import AnimatedNumber from '../../components/AnimatedNumber';

@@ -25,6 +25,9 @@ public class EstadoAguardandoUtilizacao implements EstadoResgate {
 
     @Override
     public void cancelar(CupomResgate cupom, LocalDateTime agora) {
+        if (cupom.estaVencidoEm(agora)) {
+            throw new TransicaoInvalidaException("Este cupom venceu e não pode mais ser cancelado.");
+        }
         cupom.registrarEstorno();
         cupom.transicionarPara(StatusResgate.CANCELADO);
     }

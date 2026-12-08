@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import { enviarMoedas, listarAlunosDaInstituicao } from '../services/api/coins';
+import { consultarConfiguracoes } from '../services/api/configuration';
 import { notificarRecebimentoMoedas } from '../services/emailjs';
 import Extrato from '../components/Extrato';
 import BotAvatar from '../components/BotAvatar';
@@ -32,6 +33,8 @@ export default function ProfessorView({ sessao }) {
   const [enviando, setEnviando] = useState(false);
   const [contador, setContador] = useState(0);
   const [saldoAtual, setSaldoAtual] = useState(null);
+  const [moedasSemestrais, setMoedasSemestrais] = useState(1000);
+  const [valorMaximoEnvio, setValorMaximoEnvio] = useState(null);
   const [mensagemSucesso, setMensagemSucesso] = useState('');
   const [mensagemEmail, setMensagemEmail] = useState(null);
   const [mensagemErro, setMensagemErro] = useState('');
@@ -58,6 +61,24 @@ export default function ProfessorView({ sessao }) {
     carregarAlunos();
   }, []);
 
+  useEffect(() => {
+    let ativo = true;
+    consultarConfiguracoes()
+      .then((config) => {
+        if (!ativo || !config) return;
+        if (config.moedasSemestraisProfessor) {
+          setMoedasSemestrais(Number(config.moedasSemestraisProfessor));
+        }
+        if (config.valorMaximoEnvioPorTransacao) {
+          setValorMaximoEnvio(Number(config.valorMaximoEnvioPorTransacao));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
   function handleChange(event) {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -66,6 +87,7 @@ export default function ProfessorView({ sessao }) {
   const valorNumerico = Number(form.valor) || 0;
   const saldoPrevisto = saldoAtual !== null ? saldoAtual - valorNumerico : null;
   const saldoInsuficiente = saldoPrevisto !== null && saldoPrevisto < 0;
+  const acimaDoLimite = valorMaximoEnvio !== null && valorNumerico > valorMaximoEnvio;
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -148,7 +170,7 @@ export default function ProfessorView({ sessao }) {
                 Reconhecer aluno
               </h2>
               <p className="card-subtitle">
-                Crédito cumulativo de 1.000 moedas por semestre · {sessao?.nome}
+                Crédito cumulativo de {moedasSemestrais.toLocaleString('pt-BR')} moedas por semestre · {sessao?.nome}
               </p>
             </div>
           </div>
@@ -198,12 +220,24 @@ export default function ProfessorView({ sessao }) {
                   name="valor"
                   type="number"
                   min={1}
+                  max={valorMaximoEnvio ?? undefined}
                   step={1}
                   required
                   placeholder="Ex.: 50"
                   value={form.valor}
                   onChange={handleChange}
                 />
+                {valorMaximoEnvio !== null && (
+                  <span
+                    className="form-hint"
+                    style={{
+                      color: acimaDoLimite ? 'var(--danger)' : undefined,
+                      fontWeight: acimaDoLimite ? 600 : undefined,
+                    }}
+                  >
+                    Limite máximo por envio: {valorMaximoEnvio.toLocaleString('pt-BR')} moedas.
+                  </span>
+                )}
                 <div className="quick-pills" aria-label="Valores sugeridos">
                   {ATALHOS_VALOR.map((qtd) => (
                     <button
@@ -248,7 +282,7 @@ export default function ProfessorView({ sessao }) {
                 type="submit"
                 className="btn btn-coin"
                 style={{ width: '100%', padding: '0.72rem' }}
-                disabled={enviando || saldoInsuficiente}
+                disabled={enviando || saldoInsuficiente || acimaDoLimite}
                 whileTap={{ scale: 0.98 }}
               >
                 <Send size={15} />

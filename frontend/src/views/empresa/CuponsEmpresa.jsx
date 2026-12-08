@@ -2,6 +2,7 @@ import { AlertCircle, CheckCircle2, ScanLine, Ticket } from 'lucide-react';
 import StatusCupom from '../../components/StatusCupom';
 import BotAvatar from '../../components/BotAvatar';
 import { ListSkeleton } from '../../components/Skeletons';
+import { formatarData } from '../../utils/formatters';
 import usePartnerCoupons from './hooks/usePartnerCoupons';
 
 // Release 3: a empresa confirma o uso do cupom (transição AGUARDANDO_UTILIZACAO -> CONFIRMADO).
@@ -98,8 +99,8 @@ export default function CuponsEmpresa() {
                     </td>
                     <td className="form-hint">
                       {cupom.status === 'CONFIRMADO'
-                        ? `Usado em ${formatarDataHora(cupom.dataUtilizacao)}`
-                        : formatarDataHora(cupom.dataExpiracao)}
+                        ? `Usado em ${formatarData(cupom.dataUtilizacao)}`
+                        : formatarData(cupom.dataExpiracao)}
                     </td>
                   </tr>
                 ))}

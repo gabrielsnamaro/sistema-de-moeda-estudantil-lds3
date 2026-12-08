@@ -1,8 +1,8 @@
-# Sistema de Moeda Estudantil — Laboratórios 3 e 4
+# Sistema de Moeda Estudantil — Laboratórios 3, 4 e 5
 
 **Laboratório de Desenvolvimento de Software — PUC Minas**  
 **Docente:** Profa. Milena Menezes Adão  
-**Escopo do repositório:** Release 1 (Lab03, Sprints 01 a 03, protótipo final) e Release 2 (Lab04, Sprints 01 a 03)
+**Escopo do repositório:** Release 1 (Lab03, Sprints 01 a 03, protótipo final), Release 2 (Lab04, Sprints 01 a 03) e Release 3 (Lab05, Sprint 01)
 
 
 ### Integrantes da Equipe
@@ -145,14 +145,11 @@ Abaixo constam as dez Histórias de Usuário detalhadas, cobrindo integralmente 
 
 ## 4. Diagramas UML da Sprint 01 (`Lab03S01`)
 
-Esta seção consolida os três diagramas UML que compõem o modelo da Sprint 01, cada qual acompanhado de sua matriz de rastreabilidade com os requisitos do sistema e o link para o arquivo fonte editável em Draw.io (`.drawio`).
+Esta seção consolida os três diagramas UML que compõem o modelo da Sprint 01, cada qual acompanhado de sua matriz de rastreabilidade com os requisitos do sistema.
 
 ---
 
 ### 4.1 Diagrama de Casos de Uso
-
-- **Arquivo editável Draw.io:** [diagrama-casos-de-uso.drawio](diagrama-casos-de-uso.drawio)
-- **Representação visual:**
 
 ![Diagrama de Casos de Uso](img/casos-de-uso.png)
 
@@ -181,9 +178,6 @@ Esta seção consolida os três diagramas UML que compõem o modelo da Sprint 01
 
 ### 4.2 Diagrama de Classes
 
-- **Arquivo editável Draw.io:** [diagrama-de-classes-v1.drawio](diagrama-de-classes-v1.drawio)
-- **Representação visual:**
-
 ![Diagrama de Classes (v1)](img/diagrama-de-classes-v1.png)
 
 > Versão da Sprint 01. A versão atualizada está na [seção 6.6](#66-modelos-uml-atualizados-v2).
@@ -206,9 +200,6 @@ Esta seção consolida os três diagramas UML que compõem o modelo da Sprint 01
 ---
 
 ### 4.3 Diagrama de Componentes (Arquitetura MVC)
-
-- **Arquivo editável Draw.io:** [diagrama-de-componentes-v1.drawio](diagrama-de-componentes-v1.drawio)
-- **Representação visual:**
 
 ![Diagrama de Componentes (v1)](img/diagrama-de-componentes-v1.png)
 
@@ -246,9 +237,6 @@ Esta seção consolida os artefatos de persistência e implementação entregues
 ---
 
 ### 5.1 Modelo Entidade-Relacionamento (MER) e Esquema Relacional
-
-- **Arquivo editável Draw.io:** [modelo-er.drawio](modelo-er.drawio)
-- **Representação visual:**
 
 ![Modelo Entidade-Relacionamento](img/modelo-er.png)
 
@@ -513,22 +501,22 @@ Sem essas variáveis, a tela avisa **"E-mail não enviado"** e o restante da ope
 
 ### 6.6 Modelos UML Atualizados (v2)
 
-- **Diagrama de Classes v2:** [diagrama-de-classes-v2.drawio](diagrama-de-classes-v2.drawio)
+- **Diagrama de Classes v2:**
 
 > Versão atual: v3 (Release 2), na seção 7.4.
 
 ![Diagrama de Classes (v2)](img/diagrama-de-classes-v2.png)
 
-- **Diagrama de Componentes v2:** [diagrama-de-componentes.drawio](diagrama-de-componentes.drawio)
+- **Diagrama de Componentes v2:**
 
 ![Diagrama de Componentes (v2)](img/diagrama-de-componentes.png)
 
 **O que mudou em relação à v1 (Sprint 01):**
 - **Classes:** `tipoPerfil`/`TipoPerfil` em `Usuario`, `endereco` em `InstituicaoEnsino`, `descricao` em `EmpresaParceira`, `ativa` em `Vantagem`, `utilizado` em `CupomResgate` e métodos alinhados aos do código.
 - **Componentes:** controllers, services e os 8 repositórios reais, mais `AuthView`, `ProfessorView`, `api.js` e `AuthInterceptor`.
-- **Modelo ER:** não mudou (nenhuma tabela nova); continua em [modelo-er.drawio](modelo-er.drawio).
+- **Modelo ER:** não mudou (nenhuma tabela nova); continua em [modelo-er.png](img/modelo-er.png).
 
-**Versões anteriores (Sprint 01):** [diagrama-de-classes-v1.drawio](diagrama-de-classes-v1.drawio) ([PNG](img/diagrama-de-classes-v1.png)) e [diagrama-de-componentes-v1.drawio](diagrama-de-componentes-v1.drawio) ([PNG](img/diagrama-de-componentes-v1.png)).
+**Versões anteriores (Sprint 01):** [Diagrama de Classes v1 (PNG)](img/diagrama-de-classes-v1.png) e [Diagrama de Componentes v1 (PNG)](img/diagrama-de-componentes-v1.png).
 
 ---
 
@@ -577,7 +565,7 @@ docker compose up -d
 - Hash de senha, Spring Security/JWT e expiração de sessão.
 - Upload de arquivo para a foto da vantagem (usa URL).
 - Endpoint manual de crédito semestral.
-- Marcação do cupom como utilizado pela empresa.
+- Marcação do cupom como utilizado pela empresa (implementado na Release 3, seção 10).
 - Filtro de alunos por instituição do professor (implementado na Release 2, seção 7.1).
 - Testes automatizados novos.
 
@@ -616,19 +604,18 @@ Rota nova:
 - `ref Validar Sessão` nas rotas autenticadas.
 - `break` para os caminhos de erro, com o status HTTP e a mensagem do código.
 - Notas `«include»` para os casos incluídos.
-- Fontes editáveis em `diagramas-de-sequencia/`.
 
-| Nº | Caso de uso | Requisitos | Diagrama | Imagem |
-| :--- | :--- | :--- | :--- | :--- |
-| 00 | Validar Sessão (interação reutilizada por `ref`) | RF01, RN08 | [drawio](diagramas-de-sequencia/00-validar-sessao.drawio) | [PNG](img/sequencia-00-validar-sessao.png) |
-| 01 | Realizar Login | RF01 | [drawio](diagramas-de-sequencia/01-realizar-login.drawio) | [PNG](img/sequencia-01-realizar-login.png) |
-| 02 | Realizar Cadastro de Aluno (inclui Selecionar Instituição de Ensino) | RF02, RF05 | [drawio](diagramas-de-sequencia/02-realizar-cadastro-de-aluno.drawio) | [PNG](img/sequencia-02-realizar-cadastro-de-aluno.png) |
-| 03 | Realizar Cadastro de Empresa Parceira | RF03 | [drawio](diagramas-de-sequencia/03-realizar-cadastro-de-empresa-parceira.drawio) | [PNG](img/sequencia-03-realizar-cadastro-de-empresa-parceira.png) |
-| 04 | Cadastrar Vantagem | RF04 | [drawio](diagramas-de-sequencia/04-cadastrar-vantagem.drawio) | [PNG](img/sequencia-04-cadastrar-vantagem.png) |
-| 05 | Receber 1.000 Moedas Semestrais | RF06 | [drawio](diagramas-de-sequencia/05-receber-moedas-semestrais.drawio) | [PNG](img/sequencia-05-receber-moedas-semestrais.png) |
-| 06 | Enviar Moedas a Aluno (inclui Notificar Recebimento de Moedas por E-mail) | RF07, RF08 | [drawio](diagramas-de-sequencia/06-enviar-moedas-a-aluno.drawio) | [PNG](img/sequencia-06-enviar-moedas-a-aluno.png) |
-| 07 | Consultar Extrato de Conta | RF09 | [drawio](diagramas-de-sequencia/07-consultar-extrato-de-conta.drawio) | [PNG](img/sequencia-07-consultar-extrato-de-conta.png) |
-| 08 | Resgatar Vantagem (inclui Enviar Cupom com Código de Conferência por E-mail) | RF10, RF11 | [drawio](diagramas-de-sequencia/08-resgatar-vantagem.drawio) | [PNG](img/sequencia-08-resgatar-vantagem.png) |
+| Nº | Caso de uso | Requisitos | Imagem |
+| :--- | :--- | :--- | :--- |
+| 00 | Validar Sessão (interação reutilizada por `ref`) | RF01, RN08 | [PNG](img/sequencia-00-validar-sessao.png) |
+| 01 | Realizar Login | RF01 | [PNG](img/sequencia-01-realizar-login.png) |
+| 02 | Realizar Cadastro de Aluno (inclui Selecionar Instituição de Ensino) | RF02, RF05 | [PNG](img/sequencia-02-realizar-cadastro-de-aluno.png) |
+| 03 | Realizar Cadastro de Empresa Parceira | RF03 | [PNG](img/sequencia-03-realizar-cadastro-de-empresa-parceira.png) |
+| 04 | Cadastrar Vantagem | RF04 | [PNG](img/sequencia-04-cadastrar-vantagem.png) |
+| 05 | Receber 1.000 Moedas Semestrais | RF06 | [PNG](img/sequencia-05-receber-moedas-semestrais.png) |
+| 06 | Enviar Moedas a Aluno (inclui Notificar Recebimento de Moedas por E-mail) | RF07, RF08 | [PNG](img/sequencia-06-enviar-moedas-a-aluno.png) |
+| 07 | Consultar Extrato de Conta | RF09 | [PNG](img/sequencia-07-consultar-extrato-de-conta.png) |
+| 08 | Resgatar Vantagem (inclui Enviar Cupom com Código de Conferência por E-mail) | RF10, RF11 | [PNG](img/sequencia-08-resgatar-vantagem.png) |
 
 #### 7.2.0 Validar Sessão
 
@@ -672,8 +659,6 @@ A regra da instituição aparece em `possuiMesmaInstituicao(aluno)`.
 
 ### 7.3 Diagrama de Visão Geral de Interação
 
-- **Arquivo editável Draw.io:** [diagrama-visao-geral-interacao.drawio](diagrama-visao-geral-interacao.drawio)
-
 ![Diagrama de Visão Geral de Interação](img/visao-geral-interacao.png)
 
 - Cada nó `ref` aponta para um diagrama de sequência da seção 7.2.
@@ -684,12 +669,12 @@ A regra da instituição aparece em `possuiMesmaInstituicao(aluno)`.
 
 ### 7.4 Modelos Atualizados
 
-- **Diagrama de Classes v3:** [diagrama-de-classes.drawio](diagrama-de-classes.drawio)
+- **Diagrama de Classes v3:**
 
 ![Diagrama de Classes (v3)](img/diagrama-de-classes.png)
 
 - O que mudou: `possuiMesmaInstituicao(aluno: Aluno): boolean` em `Professor`.
-- Versão anterior (v2, Sprint 03): [diagrama-de-classes-v2.drawio](diagrama-de-classes-v2.drawio) ([PNG](img/diagrama-de-classes-v2.png)).
+- Versão anterior (v2, Sprint 03): [Diagrama de Classes v2 (PNG)](img/diagrama-de-classes-v2.png).
 - Diagrama de casos de uso, diagrama de componentes e modelo ER: sem mudança (nenhum caso de uso, componente ou tabela novos).
 
 ---
@@ -707,8 +692,6 @@ Correções feitas neste README para bater com o código:
 ## 8. Release 2 — Sprint 02 (Lab04S02): Implantação, Interface Visual e Mascote
 
 ### 8.1 Diagrama de Implantação (UML 2.5)
-
-- **Fonte editável (Draw.io):** [diagrama-de-implantacao.drawio](diagrama-de-implantacao.drawio)
 
 ![Diagrama de Implantação](img/diagrama-de-implantacao.png)
 
@@ -754,3 +737,163 @@ A entrega documenta a análise crítica do projeto **Conquista — Sistema de Mo
 1. **Controller / High Cohesion / Low Coupling / Indirection (`a16cf8f`):** decomposição do router monolítico `backend/app/routers/api.py` (538 linhas, 43 rotas) em 5 routers coesos por domínio (`auth.py`, `cadastros.py`, `professores.py`, `moedas.py`, `vantagens.py`) + `deps.py` (`require_cron_token`), mantendo `api.py` como agregador (14 linhas), movendo `authenticate_admin` para `services/auth.py` e removendo `db.get(Usuario, ...)` das rotas admin.
 2. **Information Expert / Pure Fabrication / Low Coupling (`6baa532`):** adição de métodos de atualização nas entidades (`Endereco`, `Usuario`, `Aluno`, `EmpresaParceira`, `Professor`), conclusão da camada `UsuarioRepository` (removendo SQL/ORM direto de `services/crud.py` e filtro em memória do router) e extração de `AtivacaoContaRepository` (`repositories/ativacao.py`) para retirar SQL bruto de `services/auth.py`.
 3. **Pure Fabrication / Protected Variations / High Cohesion (`11941db`):** introdução do protocolo `NotificadorTransacoes` e adaptador `NotificadorEmailSMTP` (`services/notificacoes.py`) unificando o envio assíncrono em background nos dois fluxos, extração de `SmtpConfig` (`services/email_service.py`), `GeradorCodigoCupom` e `_resolver_resgate_existente` (`services/vantagens.py`) e `MontadorExtratoAluno` (`services/extrato.py`).
+
+---
+
+## 10. Release 3 — Sprint 01 (Lab05S01): Evolução com Padrões de Projeto (GoF e GRASP)
+
+Na **Release 3 (`Lab05S01`)**, o projeto foi evoluído com foco na aplicação rigorosa de padrões de projeto **GoF (Gang of Four)** (seção 2 do roteiro de Lab05) e **GRASP** (seção 3.1), acompanhados dos **2 Diagramas de Estados**, dos **2 Diagramas de Visão Geral** e da implementação *full-stack* completa no back-end (Spring Boot) e no front-end (React + Vite).
+
+Foram selecionadas e implementadas duas funcionalidades da especificação:
+- **Funcionalidade 2.1 — Gerenciamento Centralizado das Configurações do Sistema** (GoF **Singleton** + GRASP).
+- **Funcionalidade 2.3 — Controle do Ciclo de Vida dos Resgates** (GoF **State** + GRASP).
+
+---
+
+### 10.1 Funcionalidade 2.1 — Gerenciamento Centralizado das Configurações do Sistema
+
+#### Problema de projeto identificado
+
+Os parâmetros globais que governam as regras de negócio da plataforma — `moedasSemestraisProfessor` (padrão `1000`, máximo `100.000`), `validadeCupomDias` (padrão `30`, máximo `365`), `custoMaximoVantagem` (padrão `5000`, máximo `1.000.000`) e `valorMaximoEnvioPorTransacao` (padrão `1000`, máximo `100.000`) — são consumidos simultaneamente por múltiplos módulos de serviço, seeders e telas. Mantê-los como constantes fixas (*hardcoded*) no código impedia ajustes dinâmicos pelo administrador e criava risco de divergência de valores ou criação de múltiplas cópias inconsistentes em memória entre diferentes componentes da aplicação.
+
+#### Responsabilidades envolvidas
+
+| Elemento / Classe | Camada / Papel | Responsabilidade Principal |
+| :--- | :--- | :--- |
+| **`ConfiguracaoController`** | Controller (REST API) | Expõe `GET /api/configuracoes` (usuários autenticados) e `PUT /api/configuracoes` (exclusivo de `ADMINISTRADOR`), delegando ao gerenciador. |
+| **`GerenciadorConfiguracoes`** | Config / Singleton (GoF) | Ponto único de acesso às configurações globais; carrega o registro `id = 1` no `@PostConstruct`, mantém cache imutável (`volatile ConfiguracaoDTO`), expõe `getInstance()` e executa atualização `synchronized`. |
+| **`ConfiguracaoSistema`** | Model / Entidade JPA | Entidade mapeada na tabela `configuracoes_sistema` (`id = 1`); define valores padrão, limites máximos e o método `validar()` com as faixas válidas. |
+| **`ConfiguracaoDTO`** | DTO (`record` imutável) | Transporta os quatro parâmetros com anotações Bean Validation (`@NotNull`, `@Positive`, `@Max`) e atua como fotografia imutável em cache. |
+| **`Administrador`** | Model / Entidade JPA | Subclasse de `Usuario` (`TipoPerfil.ADMINISTRADOR`) persistida na tabela `administradores`, autorizada a alterar os parâmetros globais. |
+| **`AdminView`** | View (React) | Painel administrativo para visualização e edição dos parâmetros globais com validação em tempo real, restauração de alterações e feedback via `Toast` / `Capelo`. |
+| **Consumidores (`ContaMoedaService`, `VantagemResgateService`, `DataSeeder`, `ProfessorView`, `MinhasVantagens`)** | Serviços, Seeder e Views | Leem os limites vigentes a partir do ponto único (`GerenciadorConfiguracoes` no back-end e `GET /api/configuracoes` no front-end) sem acoplamento a constantes fixas. |
+
+#### Justificativa técnica dos padrões escolhidos (GoF + GRASP)
+
+- **GoF — Singleton (`GerenciadorConfiguracoes`):** Garante que toda a aplicação compartilhe exatamente uma instância gerenciadora das configurações globais. O contêiner Spring cria o bean em escopo singleton e o método estático `getInstance()` expõe essa mesma instância para código que não recebe injeção de dependência. O estado em memória é guardado em um `record` imutável (`volatile ConfiguracaoDTO cache`) e o método `atualizar(...)` é `synchronized`, garantindo que o cache só seja substituído após a confirmação da persistência no PostgreSQL (registro único `id = 1`) e validando estritamente `usuario.exigirPerfil(TipoPerfil.ADMINISTRADOR)`. Em caso de falha no banco, o cache preserva os valores anteriores.
+- **GRASP — `Pure Fabrication`:** `GerenciadorConfiguracoes` é uma classe de fabricação pura que encapsula o ciclo de carga, sincronização de cache e coordenação com `ConfiguracaoSistemaRepository`, evitando poluir entidades de domínio com infraestrutura de cache ou persistência.
+- **GRASP — `Controller`:** `ConfiguracaoController` atua como controlador de borda para as requisições HTTP de `/api/configuracoes`, recebendo o `UsuarioAutenticado` injetado pelo `AuthInterceptor` e delegando a regra ao gerenciador.
+- **GRASP — `Information Expert`:** `ConfiguracaoSistema` concentra as constantes de limite e o método `validar()`, garantindo que a própria entidade de domínio valide suas faixas antes da persistência.
+- **GRASP — `Protected Variations`:** Os serviços (`ContaMoedaService`, `VantagemResgateService`, `DataSeeder`) e componentes de interface dependem apenas da interface de consulta do gerenciador/API, ficando protegidos contra variações na origem dos parâmetros (banco de dados, cache em memória ou valores padrão).
+- **GRASP — `High Cohesion` e `Low Coupling`:** A leitura e validação de configurações ficam isoladas em classes coesas (`ConfiguracaoSistema`, `ConfiguracaoDTO`, `GerenciadorConfiguracoes`), mantendo baixo acoplamento com os fluxos de moedas e vantagens.
+
+#### Integração com a arquitetura existente
+
+- **Banco de dados e modelo de usuários:** Inclusão das tabelas `configuracoes_sistema` (registro único `id = 1`) e `administradores` (`@PrimaryKeyJoinColumn(name = "usuario_id")`, mantendo a herança `JOINED` de `usuarios`), além do novo valor `TipoPerfil.ADMINISTRADOR`.
+- **Inicialização (`DataSeeder`):** Remove *constraints* `CHECK` legadas de enums ao iniciar e garante a criação da conta administrativa padrão `admin` (`admin@moedaestudantil.com.br` / senha `admin123`) caso não exista.
+- **Segurança (`AuthInterceptor` + `ConfiguracaoController`):** Todas as rotas de `/api/configuracoes` exigem token `Bearer` válido; a consulta (`GET`) é aberta a qualquer perfil autenticado para exibição de limites na interface, enquanto a alteração (`PUT`) exige `TipoPerfil.ADMINISTRADOR` (retornando HTTP `403` para outros perfis).
+- **Consumo nos módulos:** `ContaMoedaService` consulta `getMoedasSemestraisProfessor()` em `creditarSemestre()` e `getValorMaximoEnvioPorTransacao()` em `enviarMoedas()`; `VantagemResgateService` consulta `getCustoMaximoVantagem()` em `criar()`/`atualizar()` e `getValidadeCupomDias()` em `resgatar()`; `DataSeeder` usa a cota semestral na carga inicial dos professores e a validade na migração de cupons; no front-end, `AdminView` gerencia os valores, `ProfessorView` exibe a cota semestral e o limite por envio, `MinhasVantagens` exibe o custo máximo permitido e `AuthView` inclui o atalho de login rápido para `admin`.
+
+---
+
+### 10.2 Funcionalidade 2.3 — Controle do Ciclo de Vida dos Resgates
+
+#### Problema de projeto identificado
+
+Um resgate de vantagem passa por um ciclo de vida bem definido com 5 estados possíveis (`SOLICITADO`, `AGUARDANDO_UTILIZACAO`, `CONFIRMADO`, `CANCELADO`, `EXPIRADO`) e regras estritas de transição e efeitos colaterais: débito de moedas, definição de data de expiração, confirmação presencial pela empresa parceira mediante código único, cancelamento pelo aluno com estorno compensatório sem apagar o histórico original, e expiração automática sem estorno após o vencimento. Implementar essas regras com cadeias condicionais (`if/else` ou `switch`) dentro de `VantagemResgateService` geraria código rígido, propenso a transições inválidas e difícil de manter.
+
+#### Responsabilidades envolvidas
+
+| Elemento / Classe | Camada / Papel | Responsabilidade Principal |
+| :--- | :--- | :--- |
+| **`CupomResgate`** | Model / Context (State) | Mantém `status`, `dataGeracao`, `dataExpiracao`, `dataUtilizacao`, `utilizado` (legado) e `transacaoEstorno`; delega os eventos `gerarCupom`, `confirmar`, `cancelar` e `expirar` ao `estadoAtual()` e executa operações de apoio (`transicionarPara`, `estaVencidoEm`, `registrarEstorno`, `migrarDadosLegados`). |
+| **`StatusResgate`** | Enum persistido (JPA) | Mapeia cada constante persistida no banco (`SOLICITADO`, `AGUARDANDO_UTILIZACAO`, `CONFIRMADO`, `CANCELADO`, `EXPIRADO`) para uma instância *stateless* compartilhada de `EstadoResgate`. |
+| **`EstadoResgate`** | Interface State (GoF) | Define os eventos do ciclo de vida (`gerarCupom`, `confirmar`, `cancelar`, `expirar`) com implementações `default` que lançam `TransicaoInvalidaException` (mapeada para HTTP `409 Conflict`). |
+| **`EstadoSolicitado`**, **`EstadoAguardandoUtilizacao`**, **`EstadoConfirmado`**, **`EstadoCancelado`**, **`EstadoExpirado`** | Concrete States (GoF) | Encapsulam apenas as transições e guardas válidas de cada estado; os três estados finais não sobrescrevem eventos, rejeitando qualquer transição posterior. |
+| **`VantagemResgateService`** | Service | Orquestra resgate, cancelamento pelo aluno, confirmação pela empresa e o agendador `@Scheduled(cron = "0 0 * * * *")` (`expirarCuponsVencidos()`), validando propriedade e delegando as regras de estado ao `CupomResgate`. |
+| **`EmpresaVantagemController`** | Controller (REST API) | Expõe `GET /api/vantagens/cupons/empresa`, `POST /api/vantagens/cupons/{id}/cancelamento` e `POST /api/vantagens/cupons/{codigo}/confirmacao`. |
+| **`MeusCupons`**, **`CuponsEmpresa`**, **`StatusCupom`**, **`Extrato`** | Views / Componentes (React) | Exibem o estado colorido de cada cupom (`StatusCupom`), permitem cancelamento pelo aluno (`MeusCupons`), confirmação por código pela empresa (`CuponsEmpresa`) e exibição do tipo `ESTORNO_RESGATE` no `Extrato`. |
+
+#### Justificativa técnica dos padrões escolhidos (GoF + GRASP)
+
+- **GoF — State (`EstadoResgate` + 5 classes concretas):** Cada estado do resgate é modelado como uma classe dedicada e sem estado próprio (*stateless*), associada às constantes de `StatusResgate`. A interface `EstadoResgate` implementa por padrão a rejeição com `TransicaoInvalidaException` (HTTP `409`), fazendo com que cada estado concreto sobrescreva apenas os eventos válidos naquele estágio (por exemplo, `EstadoAguardandoUtilizacao` verifica `cupom.estaVencidoEm(agora)` em `confirmar()` e `cancelar()`, e `!cupom.estaVencidoEm(agora)` em `expirar()`). Isso elimina condicionais extensas no serviço e isola evoluções futuras de regras por estado.
+- **GRASP — `Polymorphism`:** Os eventos `gerarCupom`, `confirmar`, `cancelar` e `expirar` são despachados polimorficamente por `CupomResgate` para o objeto `EstadoResgate` retornado por `status.getEstado()`, sem uso de `switch` sobre o tipo de status.
+- **GRASP — `Information Expert`:** `CupomResgate` detém os dados do resgate (`dataExpiracao`, `transacao`, `aluno`, `vantagem`) e concentra a verificação de vencimento (`estaVencidoEm`) bem como a geração da transação compensatória `ESTORNO_RESGATE` (`registrarEstorno()`), devolvendo as moedas ao aluno sem apagar a transação original.
+- **GRASP — `Controller`:** `EmpresaVantagemController` centraliza as rotas REST de resgate, listagem de cupons, cancelamento e confirmação, mantendo os detalhes HTTP separados da lógica de domínio.
+- **GRASP — `High Cohesion`, `Low Coupling` e `Protected Variations`:** Cada classe concreta de estado possui responsabilidade única e enxuta; `VantagemResgateService` não conhece as regras internas de cada transição, permanecendo desacoplado de alterações no fluxo de estados.
+
+#### Integração com a arquitetura existente
+
+- **Evolução do esquema relacional:** A tabela `cupons_resgate` recebeu `status`, `data_expiracao`, `data_utilizacao` e `transacao_estorno_id` (FK `UNIQUE` para `transacoes`), mantendo o campo legado `utilizado` sincronizado (`true` apenas quando `status == CONFIRMADO`). A tabela `transacoes` recebeu `transacao_origem_id` (autorrelacionamento opcional para vincular estornos à transação original) e o novo valor `TipoTransacao.ESTORNO_RESGATE`.
+- **Compatibilidade e migração (`DataSeeder`):** Na inicialização da aplicação, `DataSeeder.migrarCuponsLegados()` percorre cupons antigos sem `status` ou `dataExpiracao`, preenche-os via `migrarDadosLegados(validadeCupomDias)` e dispara `vantagemResgateService.expirarCuponsVencidos()`.
+- **Integração entre 2.1 e 2.3:** Ao resgatar uma vantagem, `VantagemResgateService` obtém `validadeCupomDias` diretamente do singleton `GerenciadorConfiguracoes` e passa esse valor para `cupom.gerarCupom(...)`, definindo `dataExpiracao = agora + validadeCupomDias`.
+- **Agendamento automático e interface:** Um job `@Scheduled(cron = "0 0 * * * *")` verifica cupons em `AGUARDANDO_UTILIZACAO` já vencidos e aplica `expirar(agora)` (sem estorno). No front-end, o aluno visualiza o status/validade e pode cancelar cupons ativos em `MeusCupons`, o extrato passa a exibir entradas de `ESTORNO_RESGATE` (`Extrato`), e a empresa ganha a aba `CuponsEmpresa` para listar emissões e confirmar o uso pelo código do cupom.
+
+---
+
+### 10.3 Diagramas de Estados (Lab05S01)
+
+#### Diagrama de Estados 1 — `ConfiguracaoSistema` (Funcionalidade 2.1 / Singleton)
+
+![Diagrama de Estados — ConfiguracaoSistema](img/release3-01-estado-configuracao-sistema.png)
+
+O diagrama representa o ciclo operacional da instância única de configurações gerenciada pelo `GerenciadorConfiguracoes`: desde `Não carregada` antes da inicialização do contexto Spring, passando pelo `@PostConstruct carregar()` (carregando `id = 1` ou criando o registro padrão), até o estado `Ativa (valores em cache)`, de onde atende consultas em memória e transita por `Em validação` e `Persistindo` quando um `ADMINISTRADOR` executa `atualizar(dto)`. Falhas de permissão (`403`), validação (`400`) ou banco (*rollback*) preservam intactos os valores anteriores do cache.
+
+#### Diagrama de Estados 2 — `CupomResgate` (Funcionalidade 2.3 / State)
+
+![Diagrama de Estados — CupomResgate](img/release3-02-estado-resgate.png)
+
+#### Matriz de Transições de Estado (`CupomResgate`)
+
+| Estado Atual | Evento | Guarda | Próximo Estado | Ação / Efeito |
+| :--- | :--- | :--- | :--- | :--- |
+| *(Inicial)* | `resgatar(vantagem)` | Vantagem ativa e `saldo >= custo` | `SOLICITADO` | Debita moedas do aluno e registra `Transacao` (`RESGATE_VANTAGEM`). |
+| `SOLICITADO` | `gerarCupom(validadeDias)` | — | `AGUARDANDO_UTILIZACAO` | Gera código único e define `dataExpiracao = agora + validadeCupomDias`. |
+| `SOLICITADO` | `cancelar()` | Falha ao gerar cupom | `CANCELADO` | Executa `registrarEstorno()` (devolve moedas e cria `ESTORNO_RESGATE`). |
+| `AGUARDANDO_UTILIZACAO` | `confirmar()` | Empresa dona da vantagem e `!estaVencidoEm(agora)` | `CONFIRMADO` | Registra `dataUtilizacao = agora` e marca `utilizado = true`. |
+| `AGUARDANDO_UTILIZACAO` | `cancelar()` | Solicitado pelo aluno dono e `!estaVencidoEm(agora)` | `CANCELADO` | Executa `registrarEstorno()` (devolve moedas e cria `ESTORNO_RESGATE`). |
+| `AGUARDANDO_UTILIZACAO` | `expirar(agora)` | `estaVencidoEm(agora)` (`agora > dataExpiracao`) | `EXPIRADO` | Marca cupom como expirado (sem estorno de moedas). |
+| `CONFIRMADO` / `CANCELADO` / `EXPIRADO` | Qualquer evento | — | *(Rejeitado)* | Implementação padrão de `EstadoResgate` lança `TransicaoInvalidaException` (`HTTP 409`). |
+
+---
+
+### 10.4 Diagramas de Visão Geral (Lab05S01)
+
+#### Diagrama de Visão Geral 1 — Gerenciar Configurações do Sistema (2.1 / Singleton)
+
+![Diagrama de Visão Geral — Gerenciar Configurações](img/release3-03-visao-geral-configuracoes.png)
+
+- **Participantes:** `Administrador`, `Front-end (AdminView)`, `ConfiguracaoController`, `GerenciadorConfiguracoes «Singleton»` e `Banco de Dados (PostgreSQL)`.
+- **Decisões principais:** Após `ref Realizar Login`, apenas o perfil `ADMINISTRADOR` visualiza o painel `AdminView`, que consulta `GET /api/configuracoes` (lendo do cache da instância única) e envia alterações via `PUT /api/configuracoes`. A atualização do cache ocorre somente após o `COMMIT` de `UPDATE configuracoes_sistema (id = 1)`.
+- **Fluxos alternativos / de erro:**
+  - `403 Forbidden`: usuário sem perfil `ADMINISTRADOR` tentando acionar `PUT /api/configuracoes` diretamente (defesa em profundidade no back-end).
+  - `400 Bad Request`: valores nulos, menores ou iguais a zero, ou acima dos limites máximos definidos em `ConfiguracaoDTO` / `ConfiguracaoSistema.validar()`.
+  - `500` / *Rollback*: falha de persistência no PostgreSQL desfaz a transação e mantém o cache em memória inalterado.
+
+#### Diagrama de Visão Geral 2 — Ciclo de Vida do Resgate (2.3 / State)
+
+![Diagrama de Visão Geral — Ciclo de Vida do Resgate](img/release3-04-visao-geral-ciclo-resgate.png)
+
+- **Participantes:** `Aluno`, `VantagemResgateService`, `CupomResgate / EstadoResgate «State»`, `Empresa Parceira` e `Agendador (@Scheduled)`.
+- **Decisões principais:** Após `ref Realizar Login`, o resgate cria o `CupomResgate` em `SOLICITADO`, debita as moedas (`RESGATE_VANTAGEM`) e aciona `gerarCupom()` com `validadeCupomDias` do Singleton para avançar para `AGUARDANDO_UTILIZACAO` (mantendo o envio de e-mail via EmailJS no front-end). A partir daí, os três eventos possíveis — cancelamento pelo aluno, confirmação por código pela empresa ou vencimento pelo job horário `@Scheduled` — são validados quanto à propriedade do recurso e delegados polimorficamente para `estadoAtual()`.
+- **Fluxos alternativos / de erro:**
+  - `400 Bad Request`: saldo insuficiente ou tentativa de resgatar vantagem inativa.
+  - `403 Forbidden`: tentativa de cancelar cupom de outro aluno ou confirmar cupom de vantagem de outra empresa parceira.
+  - `409 Conflict`: `TransicaoInvalidaException` quando o estado atual não aceita a operação solicitada (ex.: confirmar cupom já confirmado, cancelado, expirado ou vencido).
+
+---
+
+### 10.5 Novos Endpoints REST, Credencial Admin e Roteiro de Demonstração (Release 3)
+
+#### Novos Endpoints REST (Release 3)
+
+| Método HTTP | Rota | Perfil Autorizado | Códigos de Status | Descrição |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/configuracoes` | Autenticado (todos os perfis) | `200`, `401` | Retorna os parâmetros globais atuais a partir do cache do `GerenciadorConfiguracoes`. |
+| `PUT` | `/api/configuracoes` | `ADMINISTRADOR` | `200`, `400`, `401`, `403` | Valida e persiste novos parâmetros globais (`id = 1`) e atualiza o cache do Singleton. |
+| `GET` | `/api/vantagens/cupons/empresa` | `EMPRESA_PARCEIRA` | `200`, `401`, `403` | Lista os cupons emitidos para as vantagens da empresa autenticada, ordenados por data. |
+| `POST` | `/api/vantagens/cupons/{id}/cancelamento` | `ALUNO` | `200`, `401`, `403`, `404`, `409` | Cancela o resgate do aluno (via padrão State) e gera transação `ESTORNO_RESGATE` devolvendo as moedas. |
+| `POST` | `/api/vantagens/cupons/{codigo}/confirmacao` | `EMPRESA_PARCEIRA` | `200`, `401`, `403`, `404`, `409` | Confirma a utilização presencial do cupom pelo código único, registrando `dataUtilizacao` e estado `CONFIRMADO`. |
+
+#### Credencial do Administrador (Seeded pelo `DataSeeder`)
+
+Além das contas de professor, aluno e empresa descritas na seção 6.8, a Release 3 pré-cadastra a conta administrativa (guia completo em [acesso-aplicacao.pdf](acesso-aplicacao.pdf)):
+- **Administrador:** login `admin` (`admin@moedaestudantil.com.br`) — senha `admin123`.
+
+#### Roteiro de Demonstração (Release 3)
+
+1. Acessar a tela de login, entrar como **Administrador** (`admin` / `admin123` ou pelo chip de acesso rápido) e alterar parâmetros globais na `AdminView` (ex.: `validadeCupomDias`, `custoMaximoVantagem` e `valorMaximoEnvioPorTransacao`), verificando a reflexão imediata nos formulários de `ProfessorView` e `MinhasVantagens`.
+2. Entrar como **Aluno** (`ana.ferreira` / `aluno123`), resgatar uma vantagem ativa e observar o cupom gerado no estado `Aguardando utilização` com a data de validade calculada conforme a configuração global.
+3. Na aba **Meus cupons** (`MeusCupons`), cancelar um cupom recém-gerado e confirmar a transição para `Cancelado` com devolução imediata do saldo e registro de `Estorno de resgate` (`ESTORNO_RESGATE`) no `Extrato`.
+4. Resgatar outro cupom como **Aluno**, copiar o código gerado (`MOEDA-...`), entrar como **Empresa Parceira** (`cafeteria.campus` / `empresa123`) e acessar a aba **Cupons** (`CuponsEmpresa`) para confirmar a utilização pelo código, verificando a mudança para `Utilizado` (`CONFIRMADO`).
+5. Validar os bloqueios de regra de negócio: tentar confirmar ou cancelar novamente um cupom em estado final (`HTTP 409`) e tentar atualizar configurações com perfil não administrativo (`HTTP 403`).

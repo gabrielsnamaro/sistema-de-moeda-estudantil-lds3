@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertCircle, Coins, Edit3, Gift, Plus, Trash2 } from 'lucide-react';
 import { atualizarVantagem, criarVantagem, excluirVantagem, listarMinhasVantagens } from '../../services/api/benefits';
+import { consultarConfiguracoes } from '../../services/api/configuration';
 import BotAvatar from '../../components/BotAvatar';
 import { ConfirmModal } from '../../components/ConfirmModal';
 import PreviewImagem from '../../components/PreviewImagem';
@@ -22,6 +23,7 @@ export default function MinhasVantagens({ nomeEmpresa }) {
   const [salvando, setSalvando] = useState(false);
   const [excluindoAlvo, setExcluindoAlvo] = useState(null);
   const [excluindo, setExcluindo] = useState(false);
+  const [custoMaximo, setCustoMaximo] = useState(null);
   const [mensagemErro, setMensagemErro] = useState('');
 
   const { react } = useMascot();
@@ -42,6 +44,21 @@ export default function MinhasVantagens({ nomeEmpresa }) {
 
   useEffect(() => {
     carregarVantagens();
+  }, []);
+
+  useEffect(() => {
+    let ativo = true;
+    consultarConfiguracoes()
+      .then((config) => {
+        if (!ativo || !config) return;
+        if (config.custoMaximoVantagem) {
+          setCustoMaximo(Number(config.custoMaximoVantagem));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ativo = false;
+    };
   }, []);
 
   function handleChange(event) {
@@ -202,12 +219,18 @@ export default function MinhasVantagens({ nomeEmpresa }) {
                 name="custoMoedas"
                 type="number"
                 min="1"
+                max={custoMaximo ?? undefined}
                 step="1"
                 required
                 placeholder="Ex.: 50"
                 value={form.custoMoedas}
                 onChange={handleChange}
               />
+              {custoMaximo !== null && (
+                <span className="form-hint">
+                  Custo máximo permitido: {custoMaximo.toLocaleString('pt-BR')} moedas.
+                </span>
+              )}
             </div>
 
             {temPreview && (
